@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Publishing Tool</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,700;1,400;1,700&family=Libre+Franklin:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+    <header class="app-header">
+        <div class="logo">Super Publisher</div>
+        <nav class="tabs">
+            <button class="tab-btn active" data-target="internal">Internal Cards</button>
+            <!-- <button class="tab-btn" data-target="external">External Poster Zine</button> -->
+        </nav>
+    </header>
+
+    <main class="app-content">
+
+        <!-- INTERNAL CARDS TOOL -->
+        <section id="internal" class="tool-section active">
+            <div class="layout-split">
+
+                <div class="preview-panel">
+                    <div class="preview-header">
+                        <h2>Imposition Preview (A4 Paper)</h2>
+                        <button id="export-internal-btn" class="btn btn-primary">Export to PDF</button>
+                    </div>
+                    <div class="paper-container" id="internal-paper-container">
+                        <!-- Pages will be dynamically rendered here -->
+                        <div class="paper-sheet a4-sheet" id="sheet-preview-1">
+                            <div class="sheet-grid empty">Add cards to see layout</div>
+                        </div>
+                    </div>
+
+                    <div class="card card-list" style="margin-top: 2rem;">
+                        <h3>Added Cards</h3>
+                        <ul id="card-queue"></ul>
+                        <button id="clear-cards-btn" class="btn btn-secondary btn-small">Clear All</button>
+                    </div>
+                </div>
+
+                <div class="controls-panel">
+                    <h2>Card Builder</h2>
+                    <p class="subtitle">Design A6 and A7 cards that auto-arrange on A4 paper.</p>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="card-category">
+                            <option value="none">None</option>
+                            <option value="event">Event (Time, Price)</option>
+                            <option value="note">Note (Blank Space)</option>
+                            <option value="shopkeeping">Shopkeeping Practicalities</option>
+                            <option value="operational">Operational Practicalities</option>
+                            <option value="super">You at SUPeR</option>
+                            <option value="contacts">Contacts</option>
+                            <option value="info">Important Info</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Subcategory</label>
+                        <select id="card-subcategory">
+                            <option value="none">None</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Card Title</label>
+                        <input type="text" id="card-title" placeholder="e.g. Author Reading" value=". . .">
+                    </div>
+
+                    <div id="event-fields">
+                        <div class="form-group">
+                            <label>Time / Date</label>
+                            <input type="text" id="card-time" placeholder="e.g. Friday 7 PM" value="  :  ">
+                        </div>
+                        <div class="form-group">
+                            <label>Price / Info</label>
+                            <input type="text" id="card-price" placeholder="e.g. Free Entry" value="info">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Card Image (Optional)</label>
+                        <input type="file" id="card-image" accept="image/*" style="font-size: 0.8rem; padding: 0.5rem;">
+                    </div>
+
+                    <div class="form-group split-group">
+                        <div style="flex: 1;">
+                            <label>Quantity</label>
+                            <input type="number" id="card-quantity" value="1" min="1" max="50">
+                        </div>
+                        <button id="add-card-btn" class="btn btn-primary">Add Card(s)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXTERNAL POSTER ZINE TOOL -->
+        <section id="external" class="tool-section">
+            <div class="layout-split">
+
+                <div class="controls-panel">
+                    <h2>Poster Zine Builder</h2>
+                    <p class="subtitle">Create simple fold-out zines. Upload images into quadrants.</p>
+
+                    <div class="card card-form">
+                        <h3>Side A (Front) Layout</h3>
+                        <div class="grid-selector" id="side-a-selector">
+                            <button class="grid-opt active" data-val="1">1 Panel<br><span>Poster</span></button>
+                            <button class="grid-opt" data-val="2">2 Panels<br><span>Half</span></button>
+                            <button class="grid-opt" data-val="4">4 Panels<br><span>Quarters</span></button>
+                        </div>
+                    </div>
+
+                    <div class="card card-form">
+                        <h3>Side B (Back) Layout</h3>
+                        <div class="grid-selector" id="side-b-selector">
+                            <button class="grid-opt active" data-val="1">1 Panel<br><span>Poster</span></button>
+                            <button class="grid-opt" data-val="2">2 Panels<br><span>Half</span></button>
+                            <button class="grid-opt" data-val="4">4 Panels<br><span>Quarters</span></button>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <p>ℹ️ Drag and drop images directly onto the preview panels. Images automatically fill their
+                            panel.</p>
+                        <button id="clear-zine-btn" class="btn btn-secondary"
+                            style="margin-top: 10px; width: 100%;">Clear All Images</button>
+                    </div>
+                </div>
+
+                <div class="preview-panel">
+                    <div class="preview-header">
+                        <h2>Paper Layout</h2>
+                        <button id="export-external-btn" class="btn btn-primary">Export to PDF</button>
+                    </div>
+
+                    <div class="paper-container">
+                        <h3 class="side-label">Side A (Front)</h3>
+                        <div class="paper-sheet a3-sheet" id="zine-side-a">
+                            <div class="drop-grid grid-1" id="drop-grid-a">
+                                <div class="drop-zone" data-side="A" data-index="0"><span>Drag Image Here</span></div>
+                            </div>
+                        </div>
+
+                        <h3 class="side-label mt-2">Side B (Back)</h3>
+                        <div class="paper-sheet a3-sheet" id="zine-side-b">
+                            <div class="drop-grid grid-1" id="drop-grid-b">
+                                <div class="drop-zone" data-side="B" data-index="0"><span>Drag Image Here</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>

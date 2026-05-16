@@ -1,0 +1,655 @@
+:root {
+    --main: #012BD0;
+    --main-light: #3355e0;
+    --bg-color: #f7f9fc;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --border-color: #e2e8f0;
+    --font-family: 'Familjen Grotesk', sans-serif;
+    --font-secondary: 'Libre Franklin', sans-serif;
+    --radius: 8px;
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --transition: all 0.2s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--back);
+    color: var(--text-main);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* Header & Nav */
+.app-header {
+    background: var(--main);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.tabs {
+    display: flex;
+    gap: 1rem;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.tab-btn:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn.active {
+    color: var(--main);
+    background: white;
+}
+
+/* Layouts */
+.app-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.tool-section {
+    display: none;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.tool-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.layout-split {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 2rem;
+}
+
+/* Panels */
+.controls-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.controls-panel h2 {
+    color: var(--main);
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.subtitle {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.preview-panel {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 80vh;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.preview-header h2 {
+    color: var(--main);
+    font-size: 1.25rem;
+}
+
+/* Cards & Forms */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.card h3 {
+    color: var(--main);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.split-group {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--main);
+    box-shadow: 0 0 0 3px rgba(0, 66, 130, 0.1);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.75rem 1.5rem;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--main);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--main-light);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--main);
+    border: 1px solid var(--main);
+}
+
+.btn-secondary:hover {
+    background: var(--main);
+    color: white;
+}
+
+.btn-small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.mt-2 {
+    margin-top: 2rem;
+}
+
+/* Internal Card List */
+ul#card-queue {
+    list-style: none;
+    margin-bottom: 1rem;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+ul#card-queue li {
+    padding: 0.75rem;
+    border-left: 3px solid var(--main);
+    background: #f9f9f9;
+    margin-bottom: 0.5rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.delete-card {
+    background: none;
+    border: none;
+    color: #e53e3e;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Grid Selector Controls */
+.grid-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.grid-opt {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: var(--radius);
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+    color: var(--main);
+}
+
+.grid-opt span {
+    font-size: 0.75rem;
+    color: #666;
+    font-weight: 400;
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.grid-opt:hover {
+    border-color: var(--main);
+    background: #f0f7ff;
+}
+
+.grid-opt.active {
+    background: var(--main);
+    color: white;
+    border-color: var(--main);
+}
+
+.grid-opt.active span {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.info-box {
+    background: #fdfae5;
+    border-left: 4px solid #f6e05e;
+    padding: 1rem;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    color: #744210;
+}
+
+/* Paper Preview Area */
+.paper-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #e0e0e0;
+    padding: 2rem;
+    border-radius: var(--radius);
+    overflow: auto;
+}
+
+.side-label {
+    color: var(--main);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* Paper Aspect Ratios & Styling */
+/* Use realistic relative dimensions: A4 is 1:1.414.
+   We scale visual width to 100% of container max or fixed pixel for scaling */
+.paper-sheet {
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    position: relative;
+    /* A4 format aspect ratio */
+    aspect-ratio: 1 / 1.414;
+    width: 100%;
+    max-width: 600px;
+    /* limits how big it gets visually */
+    margin: 0 auto 2rem auto;
+}
+
+/* The actual printable grid */
+.sheet-grid {
+    position: absolute;
+    top: 5mm;
+    left: 5mm;
+    right: 5mm;
+    bottom: 5mm;
+    /* pseudo margins */
+    display: grid;
+    gap: 2mm;
+    /* cut lines margin */
+}
+
+/* Empty State */
+.sheet-grid.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    border: 2px dashed #ccc;
+    font-style: italic;
+    height: 100%;
+}
+
+/* Internal Card Layout Grid Configurations */
+.sheet-grid.grid-a6 {
+    /* 4 items on A4: 2 columns, 2 rows */
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.sheet-grid.grid-a7 {
+    /* 8 items on A4: 2 columns, 4 rows */
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, 1fr);
+}
+
+/* Generated Internal Cards */
+.mini-card {
+    border: 1px dashed var(--main);
+    padding: 10%;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+    text-align: center;
+    background: #fafafa;
+    overflow: hidden;
+    position: relative;
+}
+
+.mini-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 1px solid #eee;
+    pointer-events: none;
+}
+
+.card-content-title {
+    font-weight: 700;
+    color: var(--main);
+    font-size: 1.2cqw;
+    /* Container queries would be better, but standard responsive works */
+    margin-bottom: 0.5rem;
+    text-transform: lowercase;
+    font-size: 1rem;
+    font-family: var(--font-secondary);
+}
+
+.card-content-detail {
+    font-size: 0.5rem;
+    color: #444;
+    align-self: flex-start;
+}
+
+.card-content-note-space {
+    width: 80%;
+    height: 50%;
+    margin-top: 10px;
+    background: repeating-linear-gradient(white,
+            white 18px,
+            #ddd 19px,
+            #ddd 20px);
+}
+
+/* External Zine Drag Zones */
+.drop-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    /* Optional: small border logic between panels for the fold lines */
+    background: #eee;
+    gap: 2px;
+    /* acts as fold line visualized */
+}
+
+/* dynamic grids */
+.drop-grid.grid-1 {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+}
+
+.drop-grid.grid-2 {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.drop-grid.grid-4 {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.drop-zone {
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 0.9rem;
+    position: relative;
+    border: 2px dashed transparent;
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.drop-zone span {
+    pointer-events: none;
+}
+
+.drop-zone.drag-over {
+    border-color: var(--main);
+    background: #f0f7ff;
+}
+
+.drop-zone.has-image {
+    background: transparent;
+}
+
+.drop-zone.has-image span {
+    display: none;
+}
+
+.drop-zone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* or contain based on preference, zinemaker used cover */
+    pointer-events: none;
+}
+
+/* Category and Subcategory Texts */
+.card-category-text {
+    font-size: 0.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--main);
+    align-self: flex-start;
+    margin-bottom: 0.1rem;
+}
+
+.card-bottom-text {
+    font-size: 0.45rem;
+    font-style: italic;
+    color: #666;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    margin: 0;
+}
+
+/* Shapes (All Monochrome Blue) */
+.card-shape {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--main);
+    z-index: 5;
+}
+
+.shape-dot {
+    border-radius: 50%;
+}
+
+.shape-square {
+    /* Uses default background-color from .card-shape */
+}
+
+.shape-line {
+    height: 5px;
+    width: 25px;
+    bottom: 17px;
+}
+
+.shape-triangle {
+    background-color: transparent !important;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 18px solid var(--main);
+}
+
+.shape-star {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.shape-pentagon {
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+}
+
+/* Image Layouts */
+.card-image-wrapper {
+    position: absolute;
+    z-index: 1;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+}
+
+.card-image-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--main);
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.2) brightness(0.9);
+}
+
+.layout-center-bottom-big {
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 45%;
+}
+
+.layout-center-bottom-small {
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40%;
+    height: 25%;
+}
+
+.layout-top-right-small {
+    top: 5%;
+    right: 5%;
+    width: 35%;
+    height: 25%;
+}
+
+/* Image Fit Modes */
+.fit-contain img {
+    object-fit: contain !important;
+}
+
+.fit-cover img {
+    object-fit: cover !important;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .layout-split {
+        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .preview-panel {
+        order: -1;
+    }
+}
