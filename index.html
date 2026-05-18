@@ -8,7 +8,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,700;1,400;1,700&family=Libre+Franklin:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,700;1,400;1,700&family=Libre+Franklin:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
 
     <!-- Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -60,10 +62,11 @@
                         <label>Category</label>
                         <select id="card-category">
                             <option value="none">None</option>
-                            <option value="event">Event (Time, Price)</option>
-                            <option value="note">Note (Blank Space)</option>
+                            <option value="event">Event</option>
+                            <option value="note">Note</option>
                             <option value="shopkeeping">Shopkeeping Practicalities</option>
                             <option value="operational">Operational Practicalities</option>
+                            <option value="memberships">Memberships</option>
                             <option value="super">You at SUPeR</option>
                             <option value="contacts">Contacts</option>
                             <option value="info">Important Info</option>
@@ -81,14 +84,18 @@
                         <input type="text" id="card-title" placeholder="e.g. Author Reading" value=". . .">
                     </div>
 
-                    <div id="event-fields">
+                    <div id="event-fields" style="display: none;">
                         <div class="form-group">
                             <label>Time / Date</label>
-                            <input type="text" id="card-time" placeholder="e.g. Friday 7 PM" value="  :  ">
+                            <input type="text" id="card-time" placeholder="e.g. Friday 7 PM" value="time">
                         </div>
                         <div class="form-group">
-                            <label>Price / Info</label>
-                            <input type="text" id="card-price" placeholder="e.g. Free Entry" value="info">
+                            <label>Price</label>
+                            <input type="text" id="card-price" placeholder="e.g. Free Entry" value="price">
+                        </div>
+                        <div class="form-group">
+                            <label>Information</label>
+                            <input type="text" id="card-info" placeholder="e.g. more details" value="info">
                         </div>
                     </div>
 

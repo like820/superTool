@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cardCategorySelect = document.getElementById('card-category');
     const cardSubcategorySelect = document.getElementById('card-subcategory');
     const cardImageInput = document.getElementById('card-image');
-    
+
     const eventFields = document.getElementById('event-fields');
     const addCardBtn = document.getElementById('add-card-btn');
     const cardQueue = document.getElementById('card-queue');
@@ -31,8 +31,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const subcategoriesMap = {
         shopkeeping: ['Cleaning', 'Closing', 'Opening checklists'],
-        operational: ['Discounts', 'Giftcards', 'Memberships (library, bookclub & other clubs, BRB and workspace)', 'Returns', 'Ordering books'],
-        super: ['Consignment (you want your book at SUPeR?)', 'Volunteering', 'Hosting workshops'],
+        operational: ['Discounts', 'Giftcards', 'Returns', 'Ordering books'],
+        memberships: ['library', 'bookclub & other clubs', 'BRB and workspace'],
+        super: ['Consignment <br> (you want your book at SUPeR?)', 'Volunteering', 'Hosting workshops'],
         contacts: [],
         info: []
     };
@@ -41,16 +42,17 @@ document.addEventListener('DOMContentLoaded', () => {
         event: 'shape-line',
         shopkeeping: 'shape-dot',
         operational: 'shape-square',
+        memberships: 'shape-dot',
         super: 'shape-triangle',
-        contacts: 'shape-star',
-        info: 'shape-pentagon'
+        contacts: 'shape-pentagon',
+        info: 'shape-star'
     };
 
     let currentImageData = null;
 
     cardCategorySelect.addEventListener('change', (e) => {
         const cat = e.target.value;
-        
+
         if (cat === 'event') {
             eventFields.style.display = 'block';
         } else {
@@ -102,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const subcategory = cardSubcategorySelect.value;
         const title = document.getElementById('card-title').value;
         const quantity = parseInt(document.getElementById('card-quantity').value, 10);
-        
+
         // Hardcoded defaults
         const size = 'a6';
         const imageLayout = 'center-bottom-small';
@@ -111,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const time = document.getElementById('card-time').value;
         const price = document.getElementById('card-price').value;
+        const info = document.getElementById('card-info') ? document.getElementById('card-info').value : '';
 
         if (!title && title !== '. . .') {
             alert('Please enter a card title.');
@@ -121,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
         for (let i = 0; i < quantity; i++) {
             internalState.cards.push({
                 id: Date.now() + Math.random().toString(36).substr(2, 9),
-                category, subcategory, title, time, price, size, imageData, imageLayout, imageFit
+                category, subcategory, title, time, price, info, size, imageData, imageLayout, imageFit
             });
         }
 
@@ -207,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (card.subcategory && card.subcategory !== 'none') {
                             bottomText = card.subcategory;
                         }
-                        
+
                         contentHtml += `<div class="card-bottom-text">${bottomText}</div>`;
                     }
 
@@ -217,6 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         contentHtml += `
                             <div class="card-content-detail">${card.time}</div>
                             <div class="card-content-detail">${card.price}</div>
+                            <div class="card-content-detail">${card.info || ''}</div>
                         `;
                     } else {
                         // All other categories act as notes by default
@@ -364,7 +368,10 @@ document.addEventListener('DOMContentLoaded', () => {
         btnToLoading('export-internal-btn', true);
 
         for (let i = 0; i < sheets.length; i++) {
-            const canvas = await html2canvas(sheets[i], { scale: 2 });
+            const canvas = await html2canvas(sheets[i], {
+                scale: 2,
+                windowWidth: 1024 // Forces desktop rendering on mobile devices
+            });
             const imgData = canvas.toDataURL('image/jpeg', 0.95);
 
             // A4 dimensions: 210 x 297
@@ -389,13 +396,19 @@ document.addEventListener('DOMContentLoaded', () => {
         btnToLoading('export-external-btn', true);
 
         // Render Side A
-        const canvasA = await html2canvas(sideA, { scale: 2 });
+        const canvasA = await html2canvas(sideA, {
+            scale: 2,
+            windowWidth: 1024
+        });
         pdf.addImage(canvasA.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 297, 420); // A3 Dimensions
 
         pdf.addPage();
 
         // Render Side B
-        const canvasB = await html2canvas(sideB, { scale: 2 });
+        const canvasB = await html2canvas(sideB, {
+            scale: 2,
+            windowWidth: 1024
+        });
         pdf.addImage(canvasB.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 297, 420);
 
         pdf.save('super_poster_zine.pdf');
