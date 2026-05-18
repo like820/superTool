@@ -89,12 +89,96 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target.files && e.target.files[0]) {
             const reader = new FileReader();
             reader.onload = (event) => {
-                currentImageData = event.target.result;
+                const img = new Image();
+                img.onload = () => {
+                    let targetWidth = img.width;
+                    let targetHeight = img.height;
+                    const MAX_SIZE = 2400; // Increased to 2400 to support 300dpi printing
+                    if (targetWidth > MAX_SIZE || targetHeight > MAX_SIZE) {
+                        if (targetWidth > targetHeight) {
+                            targetHeight = Math.floor(targetHeight * (MAX_SIZE / targetWidth));
+                            targetWidth = MAX_SIZE;
+                        } else {
+                            targetWidth = Math.floor(targetWidth * (MAX_SIZE / targetHeight));
+                            targetHeight = MAX_SIZE;
+                        }
+                    }
+
+                    const cvs = document.createElement('canvas');
+                    cvs.width = targetWidth;
+                    cvs.height = targetHeight;
+                    const ctx = cvs.getContext('2d');
+                    
+                    // Fill with white first in case of transparent PNGs
+                    ctx.fillStyle = "white";
+                    ctx.fillRect(0, 0, targetWidth, targetHeight);
+                    ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+                    
+                    const imgData = ctx.getImageData(0, 0, cvs.width, cvs.height);
+                    const data = imgData.data;
+                    
+                    for (let i = 0; i < data.length; i += 4) {
+                        const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                        const t = lum / 255;
+                        // Dark (lum=0) -> #012BD0, Light (lum=255) -> White
+                        data[i]     = 1   + (255 - 1)   * t; // R
+                        data[i + 1] = 43  + (255 - 43)  * t; // G
+                        data[i + 2] = 208 + (255 - 208) * t; // B
+                        data[i + 3] = 255; // Force opaque
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+                    currentImageData = cvs.toDataURL('image/jpeg', 0.9);
+                    
+                    document.getElementById('clear-image-btn').style.display = 'inline-block';
+                };
+                img.src = event.target.result;
             };
             reader.readAsDataURL(e.target.files[0]);
         } else {
             currentImageData = null;
+            document.getElementById('clear-image-btn').style.display = 'none';
         }
+    });
+
+    document.getElementById('clear-image-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        cardImageInput.value = '';
+        currentImageData = null;
+        e.target.style.display = 'none';
+    });
+
+    document.getElementById('save-layout-btn').addEventListener('click', () => {
+        if (internalState.cards.length === 0) {
+            alert('No cards to save!');
+            return;
+        }
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(internalState.cards));
+        const a = document.createElement('a');
+        a.href = dataStr;
+        a.download = "super_cards_template.json";
+        a.click();
+    });
+
+    document.getElementById('load-layout-input').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                try {
+                    const loadedCards = JSON.parse(event.target.result);
+                    if (Array.isArray(loadedCards)) {
+                        internalState.cards = loadedCards;
+                        renderCardQueue();
+                        renderInternalLayout();
+                    } else {
+                        alert('Invalid layout file format.');
+                    }
+                } catch (err) {
+                    alert('Error parsing layout file.');
+                }
+            };
+            reader.readAsText(e.target.files[0]);
+        }
+        e.target.value = ''; // Reset input
     });
 
     // Global settings were removed.
@@ -234,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     // Add Image (Hardcoded to center-bottom-small and contain)
                     if (card.imageData) {
-                        contentHtml += `<div class="card-image-wrapper layout-center-bottom-small fit-contain"><img src="${card.imageData}" alt="card image"></div>`;
+                        contentHtml += `<div class="card-image-wrapper layout-center-bottom-small" style="background-image: url('${card.imageData}'); background-size: contain; background-position: center; background-repeat: no-repeat;"></div>`;
                     }
 
                     cardDiv.innerHTML = contentHtml;
@@ -337,7 +421,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const reader = new FileReader();
                 reader.onload = (event) => {
-                    zone.innerHTML = `<img src="${event.target.result}" alt="Zine Image" />`;
+                    zone.innerHTML = ''; // Clear text
+                    zone.style.backgroundImage = `url('${event.target.result}')`;
+                    zone.style.backgroundSize = 'cover';
+                    zone.style.backgroundPosition = 'center';
+                    zone.style.backgroundRepeat = 'no-repeat';
                     zone.classList.add('has-image');
                 };
                 reader.readAsDataURL(file);
@@ -367,12 +455,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         btnToLoading('export-internal-btn', true);
 
+        const isHighRes = document.getElementById('export-dpi-toggle') ? document.getElementById('export-dpi-toggle').checked : true;
+        const exportScale = isHighRes ? 5 : 2;
+
         for (let i = 0; i < sheets.length; i++) {
             const canvas = await html2canvas(sheets[i], {
-                scale: 2,
+                scale: exportScale,
                 windowWidth: 1024 // Forces desktop rendering on mobile devices
             });
-            const imgData = canvas.toDataURL('image/jpeg', 0.95);
+            const imgData = canvas.toDataURL('image/jpeg', isHighRes ? 1.0 : 0.95);
 
             // A4 dimensions: 210 x 297
             if (i > 0) pdf.addPage();
